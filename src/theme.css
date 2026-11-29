@@ -589,6 +589,17 @@
     filter: drop-shadow(0 0 1px rgb(245 241 246 / 0.6));
   }
 
+  /* Scatter charts draw their dotted Pareto line, its legend sample, and the
+     faint leaders from labels to points in black ink. */
+  html:root .recharts-surface g[clip-path*="scatter-line-clip"] > path[stroke^="rgba(0, 0, 0"],
+  html:root svg[aria-hidden="true"] > line[stroke="black"][stroke-dasharray] {
+    stroke: var(--aad-text-muted);
+  }
+
+  html:root .recharts-surface line[stroke="rgba(0, 0, 0, 0.2)"] {
+    stroke: rgb(245 241 246 / 0.28);
+  }
+
   /* Chart watermark: black wordmark paths beside the purple mark. */
   html:root svg[viewBox="0 0 402 44"] path[fill="#000"] {
     fill: var(--aad-text-subtle);

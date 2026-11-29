@@ -95,7 +95,10 @@ test("row hover preserves semantic cell backgrounds", async ({ page }) => {
 test("tooltip series keep readable source colors and chart/media marks are preserved", async ({ page }) => {
   await fixture(page, `<div class="recharts-default-tooltip"><p class="recharts-tooltip-label">Comparison</p>
     <span id="series" class="recharts-tooltip-item" style="color:rgb(143,227,197)">Series</span></div>
-    <svg class="recharts-surface"><path id="mark" fill="#123456" stroke="#abcdef" d="M0 0h20v20z"/><path id="black" fill="#000" d="M30 0h20v20z"/></svg>
+    <svg class="recharts-surface"><path id="mark" fill="#123456" stroke="#abcdef" d="M0 0h20v20z"/><path id="black" fill="#000" d="M30 0h20v20z"/>
+      <g clip-path="url(#scatter-line-clip-fixture)"><path id="pareto" fill="none" stroke="rgba(0, 0, 0, 0.75)" stroke-dasharray="0.1 6" d="M0 30L60 10"/></g>
+      <line id="leader" x1="0" y1="0" x2="8" y2="8" stroke="rgba(0, 0, 0, 0.2)"/></svg>
+    <svg aria-hidden="true" width="20" height="8" viewBox="0 0 20 8"><line id="pareto-legend" x1="1" y1="4" x2="19" y2="4" stroke="black" stroke-dasharray="0.1 5.6"/></svg>
     <main><img id="media" alt="Fixture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath fill='red' d='M0 0h20v20H0z'/%3E%3C/svg%3E"></main>`);
   await expect(page.locator("#series")).toHaveCSS("color", "rgb(143, 227, 197)");
   await expect(page.locator(".recharts-tooltip-label")).toHaveCSS("color", "rgb(192, 181, 196)");
@@ -103,6 +106,10 @@ test("tooltip series keep readable source colors and chart/media marks are prese
   await expect(page.locator("#mark")).toHaveCSS("stroke", "rgb(171, 205, 239)");
   await expect(page.locator("#black")).toHaveCSS("fill", "rgb(0, 0, 0)");
   await expect(page.locator("#black")).toHaveCSS("stroke", "rgb(89, 71, 95)");
+  // Black annotation ink: the Pareto line, its legend sample, and label leaders.
+  await expect(page.locator("#pareto")).toHaveCSS("stroke", "rgb(192, 181, 196)");
+  await expect(page.locator("#pareto-legend")).toHaveCSS("stroke", "rgb(192, 181, 196)");
+  await expect(page.locator("#leader")).toHaveCSS("stroke", "rgba(245, 241, 246, 0.28)");
   await expect(page.locator("#media")).toHaveCSS("filter", "none");
 });
 

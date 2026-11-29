@@ -17,6 +17,11 @@ for (const route of desktopRoutes) {
       .evaluateAll((nodes) => nodes.filter((node) => /^rgba?\(0, 0, 0/.test(getComputedStyle(node).fill)).map((node) => node.textContent));
     expect(blackChartLabels, `${route} contains black chart labels on dark surfaces`).toEqual([]);
 
+    const blackParetoLines = await page
+      .locator('.recharts-surface g[clip-path*="scatter-line-clip"] > path')
+      .evaluateAll((nodes) => nodes.filter((node) => /^rgba?\(0, 0, 0/.test(getComputedStyle(node).stroke)).length);
+    expect(blackParetoLines, `${route} contains black Pareto lines on dark surfaces`).toBe(0);
+
     const filteredMedia = await page.locator("main img, main picture, main video, main canvas").evaluateAll((nodes) =>
       nodes.filter((node) => getComputedStyle(node).filter !== "none").slice(0, 10).map((node) => ({
         tag: node.tagName,
