@@ -123,6 +123,15 @@ test("About partner logos gain a light backing, keep the site's greyscale, and r
   await expect(page.locator("#second")).toHaveCSS("border-top-color", "rgb(65, 53, 70)");
 });
 
+test("the Search Index flowchart keeps dark ink on its white flying chips", async ({ page }) => {
+  await fixture(page, `<style>.saw { --n700: #404040; --n800: #262626; color: var(--n800) } .saw .card, .saw .chip { background: #fff } .saw .chip { color: var(--n700) }</style>
+    <div class="saw"><div id="card" class="card">Candidate model</div><div id="chip" class="chip">DeepSearchQA task</div></div>`);
+  await expect(page.locator("#card")).toHaveCSS("background-color", "rgb(24, 19, 27)");
+  await expect(page.locator("#card")).toHaveCSS("color", "rgb(245, 241, 246)");
+  await expect(page.locator("#chip")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(page.locator("#chip")).toHaveCSS("color", "rgb(64, 64, 64)");
+});
+
 for (const mode of ["forced colors", "print"]) {
   test(`${mode} releases theme tokens, controls, and brand fills to the system/site`, async ({ page }) => {
     await fixture(page, `<button class="bg-brand-lime text-black">Brand</button><input placeholder="Search"><pre class="bg-neutral-900 text-white">Code</pre>`);

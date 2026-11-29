@@ -695,6 +695,17 @@
     color: inherit;
   }
 
+  /* Its flying chips and score stamp stay white, so they keep the widget's own dark ink. */
+  html:root .saw :is(.chip, #scoreStamp) {
+    --n300: #d4d4d4;
+    --n400: #a3a3a3;
+    --n500: #737373;
+    --n600: #525252;
+    --n700: #404040;
+    --n800: #262626;
+    --n900: #171717;
+  }
+
   /* Its play/pause button is an n900 fill under a white icon. */
   html:root .saw #controls #btnPlay {
     background: var(--aad-surface-3);
