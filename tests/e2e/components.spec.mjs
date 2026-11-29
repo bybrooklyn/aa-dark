@@ -149,18 +149,39 @@ test("contrast sampling understands color-mix and enforces normal and large text
 test("arena Elo bars, heatmap cells, toggles, and chart halos stay legible", async ({ page }) => {
   await fixture(page, `<style>.opacity-60 {opacity:.6}</style>
     <table><tbody><tr class="opacity-60"><td><span class="relative">
+      <span class="absolute inset-y-0 left-0 w-px bg-neutral-300"></span>
       <span id="bar" class="absolute inset-y-0 left-0 rounded-[2px]" style="width:90%;background-color:#000000"></span>
+      <span id="inner" class="absolute top-1/2 h-px" style="left:85%;width:5%;background-color:#ffffff"></span>
       <span id="whisker" class="absolute top-1/2 h-px" style="left:90%;width:5%;background-color:#171717"></span>
-    </span></td><td><span id="interval" class="text-neutral-400" style="font-size:11px">±52</span></td></tr></tbody></table>
+      <span id="inner-cap" class="absolute top-1/2 h-1.5 w-px" style="left:85%;background-color:#ffffff"></span>
+      <span id="cap" class="absolute top-1/2 h-1.5 w-px" style="left:95%;background-color:#171717"></span>
+    </span></td><td><span id="interval" class="text-neutral-400" style="font-size:11px">±52</span></td></tr>
+    <tr><td><span class="relative">
+      <span class="absolute inset-y-0 left-0 w-px bg-neutral-300"></span>
+      <span id="pale-bar" class="absolute inset-y-0 left-0 rounded-[2px]" style="display: inline-block; width: 300px; height: 16px; background-color: rgb(254, 237, 209);"></span>
+      <span id="pale-inner" class="absolute top-1/2 h-px" style="left: 85%; width: 5%; background-color: rgb(23, 23, 23);"></span>
+      <span id="client-whisker" class="absolute top-1/2 h-px" style="left: 90%; width: 5%; background-color: rgb(23, 23, 23);"></span>
+      <span id="pale-inner-cap" class="absolute top-1/2 h-1.5 w-px" style="left: 85%; background-color: rgb(23, 23, 23);"></span>
+      <span id="client-cap" class="absolute top-1/2 h-1.5 w-px" style="left: 95%; background-color: rgb(23, 23, 23);"></span>
+    </span></td></tr></tbody></table>
     <div style="background-color:rgb(220, 252, 231)"><span id="cell" class="text-neutral-900">37.6 min</span></div>
     <button id="toggle" class="data-[state=on]:bg-neutral-900 text-white" data-state="on">32x</button>
     <span id="code" class="text-brand-blue-light">"slug"</span>
     <svg class="recharts-surface"><text id="label" fill="#003c1d" stroke="#fff" paint-order="stroke">Vera Rubin</text>
       <g class="recharts-line"><path id="line" class="recharts-curve recharts-line-curve" stroke="#000000" fill="none" d="M0 0L20 20"/></g><circle id="dot" r="4" fill="#000000"/></svg>`);
-  await expect(page.locator("tr")).toHaveCSS("opacity", "0.75");
+  await expect(page.locator("tr.opacity-60")).toHaveCSS("opacity", "0.75");
   await expect(page.locator("#bar")).toHaveCSS("background-color", "rgb(0, 0, 0)");
   await expect(page.locator("#bar")).not.toHaveCSS("box-shadow", "none");
-  await expect(page.locator("#whisker")).toHaveCSS("background-color", "rgb(192, 181, 196)");
+  // Beyond the bar end the whisker is re-inked, in the server-rendered hex and
+  // the client-rendered rgb() spelling. On the bar, upstream's ink is kept.
+  for (const id of ["whisker", "cap", "client-whisker", "client-cap"]) {
+    await expect(page.locator(`#${id}`)).toHaveCSS("background-color", "rgb(192, 181, 196)");
+  }
+  for (const id of ["inner", "inner-cap"]) await expect(page.locator(`#${id}`)).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  for (const id of ["pale-inner", "pale-inner-cap"]) await expect(page.locator(`#${id}`)).toHaveCSS("background-color", "rgb(23, 23, 23)");
+  await expect(page.locator("#pale-bar")).toHaveCSS("background-color", "rgb(254, 237, 209)");
+  const panels = (await findBrightNeutralPanels(page)).map(panel => panel.background);
+  expect(panels, "a pale lab color is a data mark, not a light panel").not.toContain("rgb(254, 237, 209)");
   await expect(page.locator("#cell")).toHaveCSS("color", "rgb(23, 23, 23)");
   await expect(page.locator("#toggle")).toHaveCSS("background-color", "rgb(12, 10, 14)");
   await expect(page.locator("#label")).toHaveCSS("fill", "rgb(245, 241, 246)");

@@ -40,7 +40,7 @@ bunx playwright install chromium
 
 The component suite loads the real extension against intercepted fixture documents at its permitted origin; it needs no live-site responses. It covers opacity, focus, selection, row colors, tooltips, print, and forced colors.
 
-The full browser suite also uses the official live site. Each representative route has independent surface and contrast checks, and interaction tests open navigation, search, table filters, chart controls, and arena dialogs. Chart fills and media are compared with a browser without the extension. Page readiness uses rendered content rather than a fixed delay. A failure can mean either an extension regression or deliberate upstream markup changes; investigate rather than updating selectors or allowlists blindly.
+The full browser suite also uses the official live site. Each representative route has independent surface and contrast checks, and interaction tests open navigation, the home page's media tabs, search, table filters, chart controls, and arena dialogs. Chart fills and media are compared with a browser without the extension. Page readiness uses rendered content rather than a fixed delay. A failure can mean either an extension regression or deliberate upstream markup changes; investigate rather than updating selectors or allowlists blindly.
 
 Interaction and narrow-layout screenshots are saved under `test-results/`; the five store screenshots are refreshed under `store-assets/screenshots/`. Review them before publishing. See [the polish validation record](docs/polish-validation.md) for the latest run and its coverage limits.
 

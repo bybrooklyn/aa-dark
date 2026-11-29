@@ -45,6 +45,26 @@ test("desktop navigation and search stay readable when opened", async ({ page },
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+// The home page keeps its Image, Video, and Speech panels mounted but hidden, and
+// builds their Elo tables in the browser rather than on the server.
+test("home page media tabs keep Elo bars and interval whiskers legible", async ({ page }, testInfo) => {
+  await gotoStable(page, "/");
+  for (const [tab, hasElo] of [["Image", true], ["Video", true], ["Speech", false]]) {
+    await page.locator("main button").filter({ hasText: new RegExp(`^${tab}$`), visible: true }).first().click();
+    if (hasElo) {
+      const bars = page.locator('td [class~="inset-y-0"][class~="rounded-[2px]"]').filter({ visible: true });
+      await expect(bars.first()).toBeVisible();
+      // Whisker parts that start at or beyond the bar end sit on the page, not on the lab color.
+      const outer = await bars.evaluateAll(nodes => nodes.flatMap(bar => [...bar.parentElement.querySelectorAll('[class~="top-1/2"]')]
+        .filter(part => Number.parseFloat(part.style.left) >= Number.parseFloat(bar.style.width) - 0.005)
+        .map(part => getComputedStyle(part).backgroundColor)));
+      expect(outer.length, `${tab}: whisker parts beyond the bar end`).toBeGreaterThan(0);
+      expect([...new Set(outer)], `${tab}: whisker ink beyond the bar end`).toEqual(["rgb(192, 181, 196)"]);
+    }
+    await inspectState(page, testInfo, `home-${tab.toLowerCase()}`, "main");
+  }
+});
+
 test("leaderboard filtering, row hover, and filter popover remain readable", async ({ page }, testInfo) => {
   await gotoStable(page, "/leaderboards/models");
   const filter = page.getByPlaceholder("Filter, e.g. GPT, Meta");

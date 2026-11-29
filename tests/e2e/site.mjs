@@ -75,6 +75,8 @@ export async function findBrightNeutralPanels(page) {
       if (!(node instanceof HTMLElement)) return [];
       if (["IMG", "PICTURE", "VIDEO", "CANVAS", "SVG"].includes(node.tagName)) return [];
       if (intentional.some((token) => node.className?.toString().includes(token))) return [];
+      // Arena Elo bars are data marks whatever the lab color; some brands are pale.
+      if (node.matches('td [class~="inset-y-0"][class~="rounded-[2px]"][style*="background-color"]')) return [];
       const rect = node.getBoundingClientRect();
       if (rect.width * rect.height < 2_500) return [];
       const style = getComputedStyle(node);

@@ -511,13 +511,17 @@
     color: var(--aad-text-muted) !important;
   }
 
-  /* Arena Elo bars: inline lab colors, some near-black, gain a faint edge. The
-     interval whisker beyond the bar end is drawn in #171717 ink. */
+  /* Arena Elo bars: inline lab colors, some near-black, gain a faint edge. */
   html:root td [class~="inset-y-0"][class~="rounded-[2px]"][style*="background-color"] {
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
   }
 
-  html:root td [class~="top-1/2"][style*="background-color:#171717"] {
+  /* The interval whisker is two segments and two end caps. The first of each
+     sits on the bar, where upstream already picks white or dark ink to suit the
+     lab color. The second lies beyond the bar end in #171717 ink, which tables
+     rendered in the browser (the home page's media tabs) serialize as rgb(). */
+  html:root td [class~="top-1/2"][class~="h-px"] ~ [class~="top-1/2"][class~="h-px"]:is([style*="background-color:#171717"], [style*="background-color: rgb(23, 23, 23)"]),
+  html:root td [class~="top-1/2"][class~="w-px"] ~ [class~="top-1/2"][class~="w-px"]:is([style*="background-color:#171717"], [style*="background-color: rgb(23, 23, 23)"]) {
     background-color: var(--aad-text-muted) !important;
   }
 
