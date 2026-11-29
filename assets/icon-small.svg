@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="A ranked bar chart under a crescent moon">
+  <!-- The 16px and 32px icons: the same picture redrawn on whole pixels, edge to edge. -->
+  <rect width="16" height="16" rx="3.5" fill="#18131B"/>
+  <rect x="2" y="3" width="2" height="10" rx=".5" fill="#CC785C"/>
+  <rect x="5" y="5" width="2" height="8" rx=".5" fill="#34A853"/>
+  <rect x="8" y="8" width="2" height="5" rx=".5" fill="#047AFE"/>
+  <rect x="11" y="10" width="2" height="3" rx=".5" fill="#FF7018"/>
+  <path fill="#F5F1F6" d="M13.43 5.55A2.7 2.7 0 1 1 10.35 1.96A2.4 2.4 0 0 0 13.43 5.55Z"/>
+</svg>

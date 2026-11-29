@@ -1,20 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Uppercase letter A on a dark plum background">
-  <defs>
-    <linearGradient id="bg" x1="24" y1="18" x2="106" y2="110" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#34293A"/>
-      <stop offset=".55" stop-color="#211A25"/>
-      <stop offset="1" stop-color="#100D12"/>
-    </linearGradient>
-    <linearGradient id="letter" x1="40" y1="35" x2="91" y2="95" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#D3BAFF"/>
-    </linearGradient>
-  </defs>
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="A ranked bar chart under a crescent moon">
   <!-- Chrome artwork occupies 96x96 with 16px transparent padding. -->
-  <rect x="16" y="16" width="96" height="96" rx="22" fill="url(#bg)"/>
-  <rect x="16.75" y="16.75" width="94.5" height="94.5" rx="21.25" fill="none" stroke="#6A5572" stroke-width="1.5"/>
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="#18131B"/>
+  <rect x="16.75" y="16.75" width="94.5" height="94.5" rx="21.25" fill="none" stroke="#413546" stroke-width="1.5"/>
 
-  <!-- A literal uppercase A, drawn as geometry rather than a font glyph. -->
-  <path fill="url(#letter)" fill-rule="evenodd" d="M57 35h14l26 59H81l-5.8-14H52.8L47 94H31l26-59Zm1.2 32h11.6L64 52.8 58.2 67Z"/>
+  <!-- A leaderboard chart, ranked high to low, in the series colors the theme leaves alone. -->
+  <rect x="34" y="34" width="12" height="60" rx="2.5" fill="#CC785C"/>
+  <rect x="50" y="48" width="12" height="46" rx="2.5" fill="#34A853"/>
+  <rect x="66" y="63" width="12" height="31" rx="2.5" fill="#047AFE"/>
+  <rect x="82" y="77" width="12" height="17" rx="2.5" fill="#FF7018"/>
+
+  <!-- The moon sits in the corner the ranking leaves empty: its top meets the
+       tallest bar's top and its right edge meets the last bar's right edge. -->
+  <path fill="#F5F1F6" d="M93.12 52.31A13.5 13.5 0 1 1 77.74 34.29A12.02 12.02 0 0 0 93.12 52.31Z"/>
 </svg>
