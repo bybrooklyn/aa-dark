@@ -159,7 +159,8 @@
     color: var(--aad-text-subtle) !important;
   }
 
-  html:root .border-neutral-300 {
+  html:root .border-neutral-300,
+  html:root .divide-neutral-300 > :not([hidden]) ~ :not([hidden]) {
     border-color: var(--aad-border) !important;
   }
 
@@ -724,6 +725,16 @@
   html:root img[src*="/img/logos/"][class*="w-full"],
   html:root img[src*="/img/logos/"][data-nimg="fill"] {
     padding: 0.35rem;
+  }
+
+  /* The About page's wall of partner logos: dark wordmarks on tinted tiles,
+     greyscale upstream until hovered. They get the same light backing. */
+  html:root img[src^="/img/about/"][src$=".svg"] {
+    box-sizing: content-box;
+    padding: 0.35rem;
+    background-color: rgb(255 255 255 / 0.92);
+    border-radius: 0.22rem;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2);
   }
 
   /* Audio/video browser controls should use the native dark color scheme. */

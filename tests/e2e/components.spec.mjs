@@ -113,6 +113,16 @@ test("tooltip series keep readable source colors and chart/media marks are prese
   await expect(page.locator("#media")).toHaveCSS("filter", "none");
 });
 
+test("About partner logos gain a light backing, keep the site's greyscale, and row dividers are themed", async ({ page }) => {
+  await fixture(page, `<style>.grayscale { filter: grayscale(1) } .divide-y > :not([hidden]) ~ :not([hidden]) { border-top: 1px solid }
+      .divide-neutral-300 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(212 212 212) }</style>
+    <main><div class="group bg-brand-blue-light"><img id="partner" class="grayscale" alt="Partner" width="141" height="30" src="/img/about/partner.svg"></div>
+    <div class="divide-y divide-neutral-300"><a id="first">Agents</a><a id="second">Models</a></div></main>`);
+  await expect(page.locator("#partner")).toHaveCSS("background-color", "rgba(255, 255, 255, 0.92)");
+  await expect(page.locator("#partner")).toHaveCSS("filter", "grayscale(1)");
+  await expect(page.locator("#second")).toHaveCSS("border-top-color", "rgb(65, 53, 70)");
+});
+
 for (const mode of ["forced colors", "print"]) {
   test(`${mode} releases theme tokens, controls, and brand fills to the system/site`, async ({ page }) => {
     await fixture(page, `<button class="bg-brand-lime text-black">Brand</button><input placeholder="Search"><pre class="bg-neutral-900 text-white">Code</pre>`);
