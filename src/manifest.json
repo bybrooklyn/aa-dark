@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Dark Mode for Artificial Analysis — Unofficial",
+  "name": "Dark Mode for Artificial Analysis",
   "short_name": "AA Dark",
   "version": "0.1.5",
   "description": "A carefully designed dark theme for Artificial Analysis that preserves charts, media, and brand colors.",

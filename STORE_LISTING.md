@@ -2,7 +2,7 @@
 
 ## Name
 
-Dark Mode for Artificial Analysis — Unofficial
+Dark Mode for Artificial Analysis
 
 ## Short description
 

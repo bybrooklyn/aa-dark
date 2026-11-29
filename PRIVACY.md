@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Dark Mode for Artificial Analysis — Unofficial** does not collect, store, sell, share, or transmit personal data, browsing history, website content, form data, analytics, or identifiers.
+**Dark Mode for Artificial Analysis** does not collect, store, sell, share, or transmit personal data, browsing history, website content, form data, analytics, or identifiers.
 
 The extension runs only on `https://artificialanalysis.ai/*`. It consists solely of two CSS files that the browser applies to that site. It contains no JavaScript, so it cannot read page content, observe navigation, or persist or send anything.
 

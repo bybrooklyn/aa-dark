@@ -1,4 +1,4 @@
-# Dark Mode for Artificial Analysis — Unofficial
+# Dark Mode for Artificial Analysis
 
 A site-specific Chromium extension that gives [Artificial Analysis](https://artificialanalysis.ai/) a carefully designed charcoal-and-plum dark theme.
 
