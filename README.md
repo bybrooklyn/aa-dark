@@ -1,6 +1,6 @@
 # Dark Mode for Artificial Analysis
 
-A site-specific Chromium extension that gives [Artificial Analysis](https://artificialanalysis.ai/) a carefully designed charcoal-and-plum dark theme.
+A site-specific Chromium and Firefox extension that gives [Artificial Analysis](https://artificialanalysis.ai/) a carefully designed charcoal-and-plum dark theme.
 
 This is not an inversion filter. It is two CSS files and nothing else: no JavaScript, no permissions. It re-points the site's own color tokens, themes its known components, preserves chart series and media, and treats logos for dark-background legibility.
 
@@ -19,6 +19,21 @@ This project is independent and is not affiliated with, endorsed by, or sponsore
 3. Enable **Developer mode**.
 4. Choose **Load unpacked** and select this project's `dist` directory.
 5. Visit `https://artificialanalysis.ai/`.
+
+### Firefox
+
+1. Build the Firefox variant:
+
+   ```sh
+   bun install
+   bun run build:firefox
+   ```
+
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Choose **Load Temporary Add-on…** and select `dist-firefox/manifest.json`.
+4. Visit `https://artificialanalysis.ai/`.
+
+Temporary add-ons are removed when Firefox restarts. For a permanent install, use the signed build from addons.mozilla.org (see below). Firefox 140 or newer is required (142 on Android).
 
 The theme is intentionally always on. Disable the extension from the browser's extension manager to return to the original site.
 
@@ -53,6 +68,14 @@ just
 ```
 
 The default recipe builds and verifies `releases/artificial-analysis-dark-<version>.zip`. Upload that ZIP to the Chrome Web Store dashboard. The dashboard does not accept CRX files.
+
+## Firefox Add-ons package
+
+```sh
+just firefox
+```
+
+This builds `releases/artificial-analysis-dark-firefox-<version>.zip` and runs Mozilla's `web-ext lint` on it. Upload that ZIP at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/). The Firefox build is the same CSS with `src/manifest.firefox.json` merged into the manifest. That file sets the add-on ID and declares that no data is collected. The ID is permanent once published.
 
 For a signed CRX intended only for local or non-store distribution, keep the signing key outside this repository and run:
 

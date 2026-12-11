@@ -38,6 +38,19 @@ dashboard: webstore
 # Explicit ZIP alias for the Chrome Web Store upload package.
 zip: webstore
 
+# Build and verify the ZIP for addons.mozilla.org (Firefox desktop and Android).
+firefox:
+    #!/usr/bin/env zsh
+    set -euo pipefail
+    bun run package:firefox
+    version="$(node -e 'const fs=require("fs"); console.log(JSON.parse(fs.readFileSync("src/manifest.json", "utf8")).version)')"
+    archive="releases/artificial-analysis-dark-firefox-${version}.zip"
+    test -f "$archive"
+    unzip -t "$archive" >/dev/null
+    bunx web-ext lint --source-dir dist-firefox --self-hosted=false
+    echo "Firefox Add-ons upload: $archive"
+    shasum -a 256 "$archive"
+
 # Build a signed CRX for non-store/local distribution only.
 # The Web Store dashboard does not accept CRX files; use `just webstore` there.
 crx key:
