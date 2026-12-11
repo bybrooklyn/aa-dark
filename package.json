@@ -3,7 +3,7 @@
   "version": "0.1.6",
   "private": true,
   "description": "A carefully designed dark theme for Artificial Analysis.",
-  "license": "CC0-1.0",
+  "license": "CC0-1.0 OR Unlicense",
   "type": "module",
   "scripts": {
     "assets": "node scripts/generate-assets.mjs",

@@ -115,4 +115,4 @@ just publish 0.1.1 --force    # release even if the working tree is not clean
 
 ## License
 
-Released under [CC0 1.0 Universal](LICENSE). The Artificial Analysis website, name, screenshots, and third-party marks remain the property of their respective owners.
+Released under [CC0 1.0 Universal](LICENSE) or [the Unlicense](UNLICENSE), at your option. The Artificial Analysis website, name, screenshots, and third-party marks remain the property of their respective owners.

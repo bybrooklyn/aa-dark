@@ -39,7 +39,7 @@ for (const file of ["preflight.css", "theme.css"]) {
 }
 
 await cp(path.join(projectRoot, "generated-assets", "icons"), path.join(distDir, "icons"), { recursive: true });
-await cp(path.join(projectRoot, "LICENSE"), path.join(distDir, "LICENSE"));
-await writeFile(path.join(distDir, "BUILD_INFO.txt"), `Artificial Analysis Dark ${manifest.version} (${target})\nCC0-1.0\n`, "utf8");
+for (const file of ["LICENSE", "UNLICENSE"]) await cp(path.join(projectRoot, file), path.join(distDir, file));
+await writeFile(path.join(distDir, "BUILD_INFO.txt"), `Artificial Analysis Dark ${manifest.version} (${target})\nCC0-1.0 OR Unlicense\n`, "utf8");
 
 console.log(`Built ${target} extension ${manifest.version} in ${distDir}`);
