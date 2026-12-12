@@ -4,7 +4,10 @@ import { fileURLToPath } from "node:url";
 import { zipSync } from "fflate";
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const distDir = path.join(projectRoot, "dist");
+/* `node scripts/package.mjs firefox` packages dist-firefox/ for addons.mozilla.org. */
+const target = process.argv[2] ?? "chromium";
+if (!["chromium", "firefox"].includes(target)) throw new Error(`Unknown package target: ${target}`);
+const distDir = path.join(projectRoot, target === "firefox" ? "dist-firefox" : "dist");
 const releaseDir = path.join(projectRoot, "releases");
 const manifest = JSON.parse(await readFile(path.join(distDir, "manifest.json"), "utf8"));
 const files = {};
@@ -27,7 +30,7 @@ await collect(distDir);
 if (!files["manifest.json"]) throw new Error("manifest.json must be at the ZIP root.");
 
 await mkdir(releaseDir, { recursive: true });
-const output = path.join(releaseDir, `artificial-analysis-dark-${manifest.version}.zip`);
+const output = path.join(releaseDir, `artificial-analysis-dark-${target === "firefox" ? "firefox-" : ""}${manifest.version}.zip`);
 await writeFile(output, zipSync(files, { level: 9 }));
 
 console.log(`Packaged ${Object.keys(files).length} files at ${output}`);

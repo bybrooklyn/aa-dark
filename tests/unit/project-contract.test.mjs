@@ -25,6 +25,15 @@ test("manifest is a minimal, exact-host, always-on, CSS-only MV3 extension", () 
   }
 });
 
+test("Firefox build adds only gecko settings and declares no data collection", async () => {
+  const firefox = JSON.parse(await readFile(new URL("../../src/manifest.firefox.json", import.meta.url), "utf8"));
+  assert.deepEqual(Object.keys(firefox), ["browser_specific_settings"], "the Firefox build must not diverge in behavior");
+  assert.equal(manifest.browser_specific_settings, undefined, "gecko keys stay out of the Chromium manifest");
+  const { gecko } = firefox.browser_specific_settings;
+  assert.match(gecko.id, /^[\w.-]+@[\w.-]+$/, "the add-on ID is permanent once published");
+  assert.deepEqual(gecko.data_collection_permissions, { required: ["none"] });
+});
+
 test("preflight prevents a white flash without touching unrelated hosts", () => {
   assert.match(preflight, /#100d12/);
   assert.match(preflight, /color-scheme:\s*dark/);

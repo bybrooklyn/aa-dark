@@ -3,15 +3,17 @@
   "version": "0.1.6",
   "private": true,
   "description": "A carefully designed dark theme for Artificial Analysis.",
-  "license": "CC0-1.0",
+  "license": "CC0-1.0 OR Unlicense",
   "type": "module",
   "scripts": {
     "assets": "node scripts/generate-assets.mjs",
     "build": "node scripts/build.mjs",
+    "build:firefox": "node scripts/build.mjs firefox",
     "test": "node --test tests/unit/*.test.mjs",
     "test:components": "bun run build && playwright test tests/e2e/components.spec.mjs",
     "test:e2e": "bun run build && playwright test",
     "package": "bun run build && node scripts/package.mjs",
+    "package:firefox": "bun run build:firefox && node scripts/package.mjs firefox",
     "validate": "bun run test && bun run test:e2e && bun run package"
   },
   "devDependencies": {
